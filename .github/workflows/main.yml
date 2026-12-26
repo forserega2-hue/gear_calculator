@@ -35,15 +35,21 @@ jobs:
       - name: Скачать код из репозитория
         uses: actions/checkout@v4
 
+      - name: Установить Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
       - name: Настроить Android SDK и Build-Tools 33.0.2
         uses: android-actions/setup-android@v3
         with:
-          packages: tools platform-tools build-tools;33.0.2 platforms;android-33
+          packages: platform-tools build-tools;33.0.2 platforms;android-33
 
       - name: Установить системные зависимости для Buildozer
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev automake
+          sudo apt-get install -y git zip unzip python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev automake
 
       - name: Установить Buildozer и Cython
         run: |
