@@ -58,6 +58,8 @@ jobs:
 
       - name: Собрать APK
         run: |
+          mkdir -p "$ANDROID_HOME/tools"
+          ln -sfn "$ANDROID_HOME/cmdline-tools/latest/bin" "$ANDROID_HOME/tools/bin"
           sed -i "s|/usr/local/lib/android/sdk|$ANDROID_HOME|g" buildozer.spec
           yes | buildozer -v android debug
 
