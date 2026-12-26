@@ -63,7 +63,8 @@ jobs:
           printf '#!/bin/sh\nexec "%s" "$@"\n' "$REAL_SDKMGR" > "$ANDROID_HOME/tools/bin/sdkmanager"
           chmod +x "$ANDROID_HOME/tools/bin/sdkmanager"
           sed -i "s|/usr/local/lib/android/sdk|$ANDROID_HOME|g" buildozer.spec
-          yes | buildozer -v android debug
+          sed -i "s/^requirements = \(.*\)/requirements = python3==3.11.6,\1/" buildozer.spec
+          yes | buildozer android debug
 
       - name: Загрузить готовый APK в артефакты
         uses: actions/upload-artifact@v4
