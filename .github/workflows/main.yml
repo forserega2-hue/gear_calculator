@@ -1,0 +1,50 @@
+name: Build Windows EXE and Android APK
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: Скачать код из репозитория
+        uses: actions/checkout@v4
+
+      - name: Установить Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Установить PyInstaller
+        run: pip install pyinstaller
+
+      - name: Собрать EXE
+        run: pyinstaller --onefile --windowed --name "GearCalculator" desktop_app.py
+
+      - name: Загрузить готовый EXE в артефакты
+        uses: actions/upload-artifact@v4
+        with:
+          name: GearCalculator-Windows-EXE
+          path: dist/GearCalculator.exe
+
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачать код из репозитория
+        uses: actions/checkout@v4
+
+      - name: Собрать APK через Buildozer
+        uses: ArtemSBulgakov/buildozer-action@v1
+        id: buildozer
+        with:
+          buildozer_version: master
+          command: buildozer -v android debug
+
+      - name: Загрузить готовый APK в артефакты
+        uses: actions/upload-artifact@v4
+        with:
+          name: GearCalculator-Android-APK
+          path: ${{ steps.buildozer.outputs.filename }}
+
