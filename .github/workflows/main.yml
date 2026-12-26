@@ -64,6 +64,8 @@ jobs:
           chmod +x "$ANDROID_HOME/tools/bin/sdkmanager"
           sed -i "s|/usr/local/lib/android/sdk|$ANDROID_HOME|g" buildozer.spec
           sed -i "s/\bpython3\b/python3==3.11.6,hostpython3==3.11.6/g" buildozer.spec
+          echo "pip<25.0" > "$HOME/pip-constraints.txt"
+          export PIP_CONSTRAINT="$HOME/pip-constraints.txt"
           yes | buildozer android debug
 
       - name: Загрузить готовый APK в артефакты
