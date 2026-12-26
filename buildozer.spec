@@ -1,4 +1,4 @@
---[app]
+[app]
 title = Gear Calculator
 package.name = gearcalc
 package.domain = org.gearcalc
