@@ -35,6 +35,11 @@ jobs:
       - name: Скачать код из репозитория
         uses: actions/checkout@v4
 
+      - name: Настроить Android SDK и Build-Tools 33.0.2
+        uses: android-actions/setup-android@v3
+        with:
+          packages: tools platform-tools build-tools;33.0.2 platforms;android-33
+
       - name: Установить системные зависимости для Buildozer
         run: |
           sudo apt-get update
@@ -46,7 +51,9 @@ jobs:
           pip install buildozer cython==0.29.36
 
       - name: Собрать APK
-        run: yes | buildozer -v android debug
+        run: |
+          sed -i "s|/usr/local/lib/android/sdk|$ANDROID_HOME|g" buildozer.spec
+          yes | buildozer -v android debug
 
       - name: Загрузить готовый APK в артефакты
         uses: actions/upload-artifact@v4
